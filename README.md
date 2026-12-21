@@ -115,7 +115,10 @@ python model/eval.py --split test --seed 1 --unlabeled_n 2000 --pseudo_source cm
 ```
 
 On a CPU this reproduces the stored test predictions of that run for all 430 clips (class probabilities
-differ from the GPU run by less than 0.01). For the other checkpoints, map the parts of the file name to
+differ from the GPU run by less than 0.01). The stored test predictions of the 20 runs with 2,000 unlabeled clips
+(200, 500, 1,000 and 2,000 labels × seeds 1-5) are in `experiments/additional_20261114/statistics/원자료/KAMPA/`;
+they name the class `speech` by its earlier name `talking` (columns `Prob_talking`, label `talking`), while a new
+evaluation writes `speech`. For the other checkpoints, map the parts of the file name to
 flags: `_l200` → `--labeled_n 200` (no `_l` part: all 2,000 labels), `_u500` → `--unlabeled_n 500`,
 `_pscmb` / `_psfix` → `--pseudo_source cmb` / `fix` (no `_ps` part: leave the flag out), `_s3` → `--seed 3`.
 
