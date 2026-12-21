@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """논문 표 1(같은 mn10 에서 표준 반지도 방법 비교)과 표 3(가짜 정답 품질·양)을 만든다.
 
-[신설 2026-10-07] paper-wiki wiki/concepts/ssl-comparison-protocol.md 의 표 1·3 설계(수진님 결정).
+[신설 2026-10-07] paper-wiki wiki/concepts/ssl-comparison-protocol.md 의 표 1·3 설계.
 
 읽는 것
   plots/performance_summary_<tag>.csv (test)

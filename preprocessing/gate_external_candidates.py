@@ -38,7 +38,7 @@ from mark5_slicer import slice_resample, TARGET_SR, SEG_SEC        # noqa: E402
 EXT_ROOT_DEFAULT = "/mnt/c/Users/user/journal_external_raw"
 # [10-25] 재현 기록: 후보 목록·선택 결과의 사본을 모델 저장소(KAMPA, 구 Mark5.3 의 reproducibility/external_sources/)에 둔다. GPT 후보 목록은
 #         원래 C드라이브의 GPT 작업 폴더(.codex)에서 읽었는데, 그 폴더가 없는 환경에서도 같은 후보로 다시 돌릴 수 있게 그 사본을 읽는다.
-#         (수진님 방침: 논문용으로 다듬을 때 데이터 목록·데이터도 모델 저장소로 모은다 — 그때 이 도구들도 함께 옮긴다)
+#         (논문용으로 다듬을 때 데이터 목록·데이터도 모델 저장소로 모은다 — 그때 이 도구들도 함께 옮긴다)
 # [2026-11-17] 이 도구를 Mark5.2 에서 모델 저장소(KAMPA)의 preprocessing/ 로 옮겼다. 재현 기록·mn10 은 같은 저장소에서 읽는다.
 REPRO_DIR = os.path.join(os.path.dirname(BASE_DIR), "reproducibility", "external_sources")
 GPT_CANDIDATES = os.path.join(REPRO_DIR, "selection", "external_metadata_candidates_20261022.csv")
@@ -93,9 +93,9 @@ FSD_DOG_LABELS = {"Dog", "Bark"}
 FSD_DOG_EXCLUDE = {"Speech", "Male_speech_and_man_speaking", "Female_speech_and_woman_speaking", "Music", "Vehicle"}
 REF_PCT = 5
 # talking(2026-10-23 추가): 교사 talking 양성이 Mark5.3 과 같은 CHiME·SINS 세션이라, train 을 말소리 반(FSD50K) + TV 반(VOiCES rm4 tele)으로
-# 바꾼다(수진님 결정 2번 (나)). FSD50K 말소리는 음악·개·물·차량 라벨이 없는 것을 업로더마다 돌아가며 450개(시드 42).
+# 바꾼다(결정 2번 (나)). FSD50K 말소리는 음악·개·물·차량 라벨이 없는 것을 업로더마다 돌아가며 450개(시드 42).
 # VOiCES 는 TV 방해음 하나를 마이크 10개로 받은 55분 녹음이라 녹음 1개로 친다 — 시간이 겹치지 않게 약 11초 간격 300구간, 마이크를 돌려 가며.
-# [2026-10-25] talking = 어른 말소리 + TV(수진님 결정 B안). 아이 말소리는 talking 후보에서 빼고(라벨이 함께 붙은 녹음도 제외),
+# [2026-10-25] talking = 어른 말소리 + TV(B안). 아이 말소리는 talking 후보에서 빼고(라벨이 함께 붙은 녹음도 제외),
 #              집 배경 others 에서도 계속 뺀다(FSD_HOME_EXCLUDE). 10-23 gate_report.csv 는 아이 말소리가 들어 있던 판의 결과다.
 FSD_CHILD_LABELS = {"Child_speech_and_kid_speaking"}
 FSD_SPEECH_LABELS = {"Speech", "Male_speech_and_man_speaking", "Female_speech_and_woman_speaking", "Conversation", "Chatter"}
@@ -108,13 +108,13 @@ VOICES_N = 300                                  # 간격 = (가장 긴 파일 �
 AS_CHILD = ["Child speech, kid speaking", "Babbling"]
 AS_TALK = ["Speech", "Male speech, man speaking", "Female speech, woman speaking", "Conversation",
            "Narration, monologue", "Chatter", "Hubbub, speech noise, speech babble", "Television", "Radio"]
-# 집 배경 others(2026-10-23 추가, 수진님 결정 3번): Mark5.3 이 안 쓴 SINS 집 세션은 약 37클립뿐이라 나머지를 FSD50K 집 생활음
+# 집 배경 others(2026-10-23 추가, 결정 3번): Mark5.3 이 안 쓴 SINS 집 세션은 약 37클립뿐이라 나머지를 FSD50K 집 생활음
 # (SINS 의 cooking·eating·working 에 해당)으로 채운다. 음성 예제이므로 타겟 9종과 닮은 라벨이 붙은 녹음은 처음부터 뺀다.
 FSD_HOME = {"cooking": {"Frying_(food)", "Dishes_and_pots_and_pans", "Cutlery_and_silverware", "Microwave_oven"},
             "eating": {"Chewing_and_mastication", "Crushing"},
             "working": {"Typing", "Computer_keyboard", "Writing", "Scissors", "Crumpling_and_crinkling", "Tearing", "Printer",
                         "Packing_tape_and_duct_tape"}}
-FSD_HOME_N = {"cooking": 230, "eating": 100, "working": 130}   # cooking 130→230(10-23: train cooking 21 부족, 수진님 "더 받아야지")
+FSD_HOME_N = {"cooking": 230, "eating": 100, "working": 130}   # cooking 130→230(10-23: train cooking 21 부족)
 FSD_HOME_EXCLUDE = FSD_SPEECH_LABELS | FSD_CHILD_LABELS | {"Music", "Vehicle", "Water", "Liquid", "Pour", "Toilet_flush", "Bathtub_(filling_or_washing)",
                                         "Sink_(filling_or_washing)", "Water_tap_and_faucet", "Drip", "Trickle_and_dribble", "Dog", "Bark",
                                         "Animal", "Door", "Knock", "Slam", "Thump_and_thud", "Hammer", "Drill", "Power_tool", "Sawing",
@@ -137,7 +137,7 @@ CONTENT = {
     "others_human": dict(labels=AS_TARGETLIKE, ref=("mark4.1", "others", ("sins",), ("train", "val", "test")), mode="absent"),
 }
 
-# talking 재수집(2026-10-24, 수진님 결정 나안): 10-23 talking train(FSD50K 말소리 + VOiCES TV)으로 학습한 mn10 교사가 1에폭 뒤로 val 이
+# talking 재수집(2026-10-24, 나안): 10-23 talking train(FSD50K 말소리 + VOiCES TV)으로 학습한 mn10 교사가 1에폭 뒤로 val 이
 # 계속 떨어졌다(train 0.85→0.9955, val 0.9605→0.92). val 은 CHiME·SINS 집 녹음이라 train 을 집 녹음 쪽으로 바꾼다.
 #   SINS 평가 세트(DCASE2018 Task5 eval, Zenodo 1964758, CC BY-NC-ND 4.0) — 논문(Dekkers 2018 §2.3)상 개발 세트와 다른 시간대(1/3).
 #     Mark5.3·교사가 쓰는 SINS 는 모두 개발 세트(DevNode)라 녹음이 겹치지 않는다. 10초 구간 → RMS 최대 3초.

@@ -7,7 +7,7 @@ repair_after_audit.py — rebuild 뒤 검증(validate·audit·silence_audit)에�
       unlabeled 의 새 talking·others, 전문가 공통 others, Mark4.5 talking)을 같은 (역할, split) 풀에서
       아직 안 쓴 원본으로 바꾼다. 후보는 게이트(check_waveform) + 정적 기준(active >= 0.5s, 빈 구간 < 2.0s)
       을 모두 통과해야 한다. 파일명은 그대로 두고 내용·provenance 행만 바뀐다(전문가 others 는 8곳 동일).
-      ⚠ mark5.0 에서 복사한 7종과 Mark4.8 dog_bark 는 손대지 않는다(수진님 결정 사항).
+      ⚠ mark5.0 에서 복사한 7종과 Mark4.8 dog_bark 는 손대지 않는다.
   (b) 경계 B 평가 세트에 SINS dishwashing 추가 — 1차 생성에서 split 이 eval 이 아니라 빠졌던 143개.
   (c) DC 오프셋 WARN 파일 평균 제거 — Mark5.2 others_val_036, 전문가 others_train_346(8곳 + staging).
   (d) 평가 세트 provenance 행의 mark_version 을 mark5.2 -> mark5.2_eval 로 바꿔 audit ⑦(디스크 vs provenance)

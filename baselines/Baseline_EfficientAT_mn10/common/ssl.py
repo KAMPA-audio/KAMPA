@@ -15,7 +15,7 @@ FlexMatch/TorchSSL NeurIPS 2021, USB NeurIPS 2022, Cances 외 EURASIP 2022 — p
         fixmatch    : p_cutoff 0.95 · hard_label · ulb_loss_ratio 1.0 · ema_m 0.0 (워밍업 없음)
         freematch   : ema_p 0.999 · hard_label · ent_loss_ratio 0.001(코드 기본은 0.01, 오디오 설정 파일 값 0.001) · ema_m 0.0
 
-우리 프로토콜에 맞춰 바꾼 것 (수진님 결정 2026-10-07: 결정 1·2·3 + 기본값 모두 추천안)
+우리 프로토콜에 맞춰 바꾼 것 (2026-10-07 결정 1·2·3과 기본값)
     - 배치: Mark5.3 처럼 정답 클립과 라벨 없는 클립을 한 데이터셋으로 섞어 배치 16 (USB 는 정답·라벨없음 배치 1:1).
       한 배치에 정답이 없으면 지도 손실 0, 라벨 없는 클립이 없으면 비지도 손실 0.
     - 증강: 약한 증강 = 없음(3초 고정 클립이라 USB 의 길이 자르기 random_subsample 도 원본과 같다),

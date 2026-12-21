@@ -5,7 +5,7 @@ replace_house_background.py — 교사 8개가 함께 쓰는 others 의 '집 녹
 
 왜: 배경 others 중 집 녹음(SINS cooking·eating·working, CHiME 'o')은 train 125 전부가 Mark5.3 학습 쪽과 같은 세션이고(audit ⑨R5),
     val 53 · test 51 중 49 · 39 가 Mark5.3 평가 쪽 세션이었다(⑨R6). 세션이 녹음 단위라 클립이 달라도 같은 녹음이다.
-무엇을 (수진님 결정 3번 — SINS 남는 세션 + FSD50K 집 생활음, 10-23):
+무엇을 (결정 3번 — SINS 남는 세션 + FSD50K 집 생활음, 10-23):
     자리: 지금 8곳 공통 배경 중 source 가 sins·chime_home 인 원본 행(train 125 · val 53 · test 51)의 파일명을 그대로 쓴다(8곳 같은 이름).
     채움: 활동(cooking·eating·working) 개수는 지금 배경과 맞춘다(train 의 CHiME 'o' 7 은 활동 비율대로 나눈다).
       ① Mark5.3 이 어느 split 에도 쓰지 않은 SINS 집 세션 — 매니페스트 split 그대로(남는 세션은 val·test 쪽뿐), 기존 게이트 캐시 통과분.

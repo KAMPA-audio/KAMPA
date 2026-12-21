@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-remove_child_speech.py — talking 에서 아이 말소리(CHiME-Home 'c')를 빼고, 교사 Mark4.5 val/test 를 고르게 다시 나눈다 (2026-10-25, 수진님 결정 B안).
+remove_child_speech.py — talking 에서 아이 말소리(CHiME-Home 'c')를 빼고, 교사 Mark4.5 val/test 를 고르게 다시 나눈다 (2026-10-25, B안).
 
 왜: Mark4.5(talking 교사)가 두 번 연속 학습 후 판정에서 떨어졌다. 원인 세 가지가 겹쳤다.
     ① CHiME-Home 은 세션이 7개뿐이고 모두 Mark5.3 이 써서, 녹음 분리 원칙상 교사 train 에 CHiME-Home(아이 말소리)을 넣을 수 없다.

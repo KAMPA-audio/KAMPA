@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-rebuild_talking_m45.py — Mark4.5(talking 교사) train 을 집 녹음 쪽으로 다시 짠다 (2026-10-24, 수진님 결정 나안).
+rebuild_talking_m45.py — Mark4.5(talking 교사) train 을 집 녹음 쪽으로 다시 짠다 (2026-10-24, 나안).
 
 왜: 10-23 talking train(FSD50K 말소리 250 + VOiCES TV 238)으로 학습한 mn10 교사가 1에폭 뒤로 val 이 계속 떨어졌다
     (train 0.85→0.9955, val 0.9605→0.92 · 저장 에폭 1 · 학습 후 판정 '학습 부족'). talking val/test 는 CHiME-Home·SINS 집 녹음이라

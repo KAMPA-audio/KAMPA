@@ -16,7 +16,7 @@ resplit_chime_others.py — CHiME-Home 생활소음(b·o) others 를 train 전�
   C. 전문가 test others 의 CHiME 30개   → SINS test 풀 (A 와 겹치지 않게; "Mark5.2 val·test 원본은 전문가 val·test 에서 제외")
   D. 전문가 val  others 의 CHiME (0개 예상)
   E. 전문가 train others: SINS 자리 N개 → A~D 에서 빠진 CHiME 원본 전부(37개 예상). 집:바깥 250:250 유지.
-  F. Mark5.2 unlabeled others: SINS 자리 M개 → 그중 'b' 청크 전부(35~36개 예상). 수진님 결정 (b) 09-21.
+  F. Mark5.2 unlabeled others: SINS 자리 M개 → 그중 'b' 청크 전부(35~36개 예상). 결정 (b) 09-21.
      (전문가 train 과 Mark5.2 train/unlabeled 는 같은 원본을 써도 된다 — 09-07 방침)
   후보는 게이트(check_waveform) + 정적 기준(active >= 0.5s, 빈 구간 < 2.0s)을 통과한 것만.
   빠지는 파일은 지우지 않고 <저장소>/data/_replaced_20260921/<split>/ (Mark5.2 는 _replaced_20260921/<폴더>/) 로 복사해 둔다.

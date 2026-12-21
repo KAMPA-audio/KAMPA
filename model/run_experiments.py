@@ -3,7 +3,7 @@
 # [확장 2026-09-03] 실행 로그를 logFiles/ 에 파일로 남긴다.
 # [수정 2026-09-03] 코드 검수 반영 — H1(단계별 재개) · H2(자식 버퍼링) · M6(stdout 복구) · M7(인터럽트).
 #
-# 2026-08-24 랩미팅 피드백 1·2·8번을 한 번에 돌리는 실행기.
+# 2026-08-24 실험 계획 1·2·8번을 한 번에 돌리는 실행기.
 #
 #   1번 seed 를 매 실험마다 바꾼다          -> seed 1~5
 #   2번 반복실험으로 평균·표준편차를 낸다   -> 같은 조건을 5 seed 로 반복
@@ -269,7 +269,7 @@ PSEUDO_CSV_FMT = "pseudo_labels_{ps}_l{l}_s{s}.csv"   # 프로젝트 루트. sel
 CMB_BASE_EXTRA = ("--linear_head --head_pretrained_hidden --hard_weight 1.0 --teacher_seg_mean --teacher_clean_view "
                   "--bg_weight 0 --student_raw_wave --joint_forward")
 # 옛 교사 경로 복원: 고정 규칙(1등 ≥ 0.5 · 차이 ≥ 0.4) + 특징 정렬 + 전원 거절 + 부정 라벨. 교사는 본실험과 같은 mn10 교사의 점수·특징 캐시
-# (make_teacher_scores.py --teacher_kind mn10 산출물, 2026-10-22 수진님 결정 B안 — 학생 증류 갈래에 384→960 변환 층).
+# (make_teacher_scores.py --teacher_kind mn10 산출물, 2026-10-22 B안 — 학생 증류 갈래에 384→960 변환 층).
 CMB_TEACHER_CACHE = "plots/teacher_scores_mn10.csv"
 CMB_OLD_PATH_EXTRA = f"--others_from_reject 0.2 --neg_pl 0.1 0.3 --teacher_cache {CMB_TEACHER_CACHE}"
 CMB_PLAN = [

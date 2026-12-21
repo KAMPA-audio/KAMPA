@@ -3,7 +3,7 @@
 
 [신설 2026-10-22 / 검증 결합기] 설계 문서 '비교모델 조건': 비교모델은 Mark5.3 과 같은 파일을 읽고, 두 후보 라벨은 받지 않는다.
 복사본을 이 폴더에 두지 않는다 — 옆 저장소 Mark5.3 의 파일을 직접 읽어야 교사·결합기를 다시 돌렸을 때 옛 복사본이 섞이지 않는다
-(2026-10-22 수진님 지시: "항상 최신 것을 쓰도록").
+(2026-10-22: 항상 최신 파일을 쓰도록).
 
     파일   : <Mark5.3>/pseudo_labels_cmbone_l<n|all>_s<seed>.csv   (make_combiner_labels.py 산출, path,label,confidence)
     최신 판: Mark5.3 의 model/label_freshness.check_pseudo_csv — 결합기 json 의 CSV 해시 · 점수 캐시 해시 · resources/ 교사 해시를 대조

@@ -8,7 +8,7 @@ revert_b_test_sessions.py — test·val 세션의 CHiME 'b' 청크를 train 에 
     그러자 audit ② 세션 겹침이 FAIL — train 과 test 가 같은 CHiME 세션(다른 청크)을 공유하게 됐다. 청크는 다르지만 같은 방·같은 날·
     같은 마이크라 세션 특성이 새는 통로가 되고, 09-15 까지 지켜 온 "세션은 한 split 에만" 규칙이 깨진다.
     그래서 규칙을 고친다: **val·test 세션의 'b' 청크는 어느 split 에도 쓰지 않는다(폐기).** train 세션의 b·o 는 train 에 그대로.
-    (수진님 결정 (b) "unlabeled 에 b 35" 는 이 통로 때문에 실행하지 못했다 — 아침 보고에 명시.)
+    (결정 (b) "unlabeled 에 b 35" 는 이 통로 때문에 실행하지 못했다.)
 무엇을: 90개 자리에 _replaced_20260921/ 의 옛 파일(SINS 등)을 그대로 되돌려 놓고, provenance 는
     옛 행 replaced_20260921 → active, CHiME b 행 active → dropped_b_testsess_20260921. 전문가 8곳은 staging 사본에서 copyfile.
 사용: python preprocessing/revert_b_test_sessions.py --dry_run | (실행)

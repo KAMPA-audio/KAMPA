@@ -107,8 +107,8 @@ def fill_by_category(pools, target_mix, want):
     return picked[:want]
 
 
-# ── talking (2026-10-23 수진님 결정: train = FSD50K 말소리 + VOiCES TV, val/test = Mark5.3 학습 쪽 talking 세션을 세션 단위로 나눔) ──
-# 10-23 수진님 결정: VOiCES TV 구간은 게이트 통과가 238 이라 train = 250 + 238 = 488(증강으로 1,000). --talk_quota 로 바꿀 수 있다
+# ── talking (2026-10-23 결정: train = FSD50K 말소리 + VOiCES TV, val/test = Mark5.3 학습 쪽 talking 세션을 세션 단위로 나눔) ──
+# 10-23 결정: VOiCES TV 구간은 게이트 통과가 238 이라 train = 250 + 238 = 488(증강으로 1,000). --talk_quota 로 바꿀 수 있다
 TALK_TRAIN_QUOTA = {"fsd50k": 250, "voices": 238}
 TALK_TV_RANGE = (0.40, 0.60)                            # val·test 각각 TV 비율
 

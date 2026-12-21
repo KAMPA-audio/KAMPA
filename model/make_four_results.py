@@ -9,7 +9,7 @@
 ③ 비교표             ①과 같은 회차를 정답 수준별 표로
 ④ 지식 융합 이득 표  정답 200 — 평범한 구조(가짜 정답 없음) · 전문가 의사라벨만(고정 규칙, 결합기 없음) · 제안모델(전문가 + 결합기)
 
-비교모델은 지식 융합 구조가 아니므로 우리 가짜 정답을 받은 조건(plc)은 쓰지 않는다(2026-10-26 수진님 확정).
+비교모델은 지식 융합 구조가 아니므로 우리 가짜 정답을 받은 조건(plc)은 쓰지 않는다(2026-10-26 확정).
 회차 이름은 실행기(run_experiments._run_tag · preset cmb 공통 플래그)와 비교모델 이름 규칙(common/naming.run_tag)을 그대로 따른다.
 산출물: plots/four_results_{1,2,3,4}_test.csv · plots/four_results_test.md · plots/four_results_{1,2}_test.png
 
@@ -37,7 +37,7 @@ UNLABELED = (0, 500, 1000, 2000)
 BASELINES = (("Baseline_EfficientAT_mn10", "efficientat_mn10", "EfficientAT"),
              ("Baseline_CED_Tiny", "ced_tiny", "CED-Tiny"),
              ("Baseline_PANNs_CNN6", "panns_cnn6", "PANNs"))
-MODEL = "Mark5.3"
+MODEL = "KAMPA"
 CLASSES = ("heavy_impact", "dragging", "construction", "machine_noise", "speech",
            "water_toilet", "water_shower", "dog_bark", "others")   # 두 eval 의 클래스 순서(예측 CSV 열 순서와 같다)
 
@@ -207,9 +207,9 @@ def main():
     # ④ 정답 200: 평범한 구조(= ②의 0) · 전문가 의사라벨만(고정 규칙) · 제안모델(= ①의 정답 200)
     fix_runs, miss = mark53_runs(args.root, 200, 2000, "fix")
     missing += miss
-    ka = [("평범한 구조 (가짜 정답 없음)", unl[0]),
-          ("전문가 의사라벨만 (고정 규칙, 결합기 없음)", summarize(fix_runs)),
-          ("제안모델 (전문가 + 결합기)", eff[MODEL][0])]
+    ka = [("Student without pseudo-labels", unl[0]),
+          ("Teacher pseudo-labels, fixed rule (no meta-classifier)", summarize(fix_runs)),
+          ("KAMPA (teachers + meta-classifier)", eff[MODEL][0])]
     if missing and not args.allow_missing:
         print("\n".join(missing))
         raise SystemExit(f"[STOP] 아직 없는 회차 {len(missing)}개 — 아무것도 쓰지 않았습니다(미리보기는 --allow_missing)")
@@ -222,23 +222,23 @@ def main():
     for i, rows in enumerate((csv_rows1, csv_rows2, csv_rows3, csv_rows4), start=1):
         _write_csv(os.path.join(plots, f"four_results_{i}_test.csv"), rows)
 
-    md = ["# 논문 결과물 4개 — test, seed 1~5 평균 ± 표준편차", "",
-          "비교모델은 정답 라벨만으로 학습한 결과다(지식 융합 구조가 아니므로 우리 가짜 정답을 쓰지 않음).",
-          "판정 규칙은 모든 모델이 같다: 9클래스 확률의 argmax(보정 없음). 비교모델은 test 예측 CSV 의 보정 전 확률"
-          "(PreBias_Prob_*)로 계산했다 — 비교모델 저장소의 성능 요약은 val 에서 고른 클래스 편향·others 규칙을 건 값이라 쓰지 않는다.", ""]
-    md += _md("① 데이터 효율 — 정답 라벨 수별 (Accuracy · Macro P · Macro R · Macro F1)",
-              ["정답 라벨", "모델"] + list(METRICS),
+    md = ["# Four result tables: test set, mean ± standard deviation over seeds 1-5", "",
+          "The comparison models are trained on the labeled clips only. Every model is scored by the argmax of its nine class",
+          "probabilities; for the comparison models the argmax is taken over the probabilities before class-bias correction",
+          "(`PreBias_Prob_*` in their test prediction CSVs).", ""]
+    md += _md("1. Label efficiency",
+              ["Labeled clips", "Model"] + list(METRICS),
               [[_lab_txt(l), name] + [_cell(eff[name][i], m) for m in METRICS]
                for i, l in enumerate(LABELED) for name in models])
-    md += _md("② 라벨 없는 클립 수 — 정답 200 고정 (Mark5.3)", ["라벨 없는 클립"] + list(METRICS),
+    md += _md("2. Number of unlabeled clips, 200 labeled clips (KAMPA)", ["Unlabeled clips"] + list(METRICS),
               [[str(u)] + [_cell(st, m) for m in METRICS] for u, st in zip(UNLABELED, unl)])
-    md += _md("③ 우리 모델 대 비교모델 — 정답 라벨 수별 비교표", ["정답 라벨"] + [f"{name} Acc / P / R / F1" for name in models],
+    md += _md("3. KAMPA and the comparison models", ["Labeled clips"] + [f"{name} Acc / P / R / F1" for name in models],
               [[_lab_txt(l)] + [" / ".join("—" if eff[name][i][m][2] == 0 else f"{eff[name][i][m][0]:.4f}" for m in METRICS)
                                 for name in models] for i, l in enumerate(LABELED)])
-    md += _md("④ 지식 융합 구조의 이득 — 정답 200", ["구성"] + list(METRICS),
+    md += _md("4. Gain of the amalgamation step, 200 labeled clips", ["Setting"] + list(METRICS),
               [[row] + [_cell(st, m) for m in METRICS] for row, st in ka])
     if missing:
-        md += [f"### 아직 없는 회차 {len(missing)}개", ""] + [f"- {t}" for t in missing] + [""]
+        md += [f"### Missing runs: {len(missing)}", ""] + [f"- {t}" for t in missing] + [""]
     md_path = os.path.join(plots, "four_results_test.md")
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(md))

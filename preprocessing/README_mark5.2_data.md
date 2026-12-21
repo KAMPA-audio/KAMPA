@@ -1,32 +1,59 @@
-> **Mark5.2 (2026-09-15 신설)** — Mark5(2026-08-23 확정본)를 복사해 만든 데이터 재구성판.
-> 바뀐 것: media_talking(TV 만) → **talking**(TV + 사람 말소리 50:50), others → **층간소음이 아닌 먼 소리**
-> (집 녹음 50% + ESC-50·AI Hub 교통 50%), Mark4.8 긴 파일 3초 정렬, 평가 전용 세트 `data_eval/`(제로샷 6종·경계 B·ESC far_heldout).
-> 데이터 재구성 기록은 `preprocessing/rebuild_mark52_data.py` 머리주석과 `preprocessing/data_prep_20260915/결과요약_20260915.txt`.
->
-> **2026-09-16 운영점 자동 선택**: `model/eval.py --split val` 이 argmax + direct 격자에서 val Macro F1 최대 규칙을 골라
-> `plots/others_threshold_<run_tag>.json`(체크포인트 sha256 포함)에 쓰고, `eval.py`(test)는 그 파일을 읽어 지문이 맞을 때만 쓴다.
-> `run_all.py` 는 6a val → 6b test 순서. 고정값으로 보려면 `--others_threshold 0.09` 또는 `argmax`.
->
-> **2026-09-17 백본 교체(6절)**: student 인코더가 사전학습 백본 **EfficientAT mn10**(`vild/vild_model.py Mn10AudioEncoder`)이다.
-> - 입력: 파서가 mel 세그먼트(teacher 용, 64×101)와 같은 창의 **파형 1.0초(16 kHz)** 를 함께 내고(`record["wave"]`),
->   student 는 파형 → 16k→32k 리샘플 → Kaldi mel 128 → mn10 → 풀링 960 → Dropout → Linear(384). `config.student_input` 이 고른다.
-> - 가중치 `weights/mn10_as_mAP_471.pt`(EfficientAT 릴리스 v0.0.1, MIT, 19.7 MB), 코드 `third_party/efficientat/`(원본 그대로, MIT).
->   **torchvision 이 필요하다**(ConvNormActivation). 코랩에는 있고, 로컬 venv 는 `torchvision==0.19.1+cpu`.
-> - SpecAugment: student 는 인코더 안에서 128 mel 에 비율(8/64·16/101)·bin 별 시간 평균 채움으로, teacher 는 기존 64 mel 규칙으로.
->   teacher 와 student 의 마스크는 서로 독립이다("같은 view" 가 아님, 09-17 검수 P4).
-> - 입력 스케일(09-17 검수 P9): 이 파서(`utils/parser_utils.py load_audio_file`)는 클립마다 **피크 정규화**(|x|max=1)를 하고, 비교모델
->   4폴더(`common/data.py load_clip`)는 원 진폭 그대로 넣는다. 같은 mn10 백본이라도 "같은 전처리" 는 아니므로 논문에 그렇게 쓰지 않는다.
-> - 학습률: 백본 5e-5(`config.encoder_learning_rate`), 새 층(투영 960→384·branch·background) 1e-4. 전 층 파인튜닝. (09-17 검수: 투영층이 인코더 그룹에 섞여 5e-5 로 들어가던 것을 새 층 그룹으로 옮김)
-> - 나머지(세그먼트 5개·teacher 합의·두 갈래 헤드·텍스트 앵커·others 규칙·feature KD)는 Mark5 그대로. `encoder_type="cnn"` 으로 두면 옛 3층 CNN 경로.
-> - 기본 `--mark_version` 은 mark5.2. 로컬 smoke(2026-09-17, 27클립·2에폭·CPU): 학습 → val 자동 선택 → test → profile_efficiency 전부 통과.
-> 아래는 Mark5 원본 README 그대로.
+# Preprocessing tools
 
-# Mark5.0
-- Based on Mark3.2 but much better with vision-like perspectives
+Scripts that built and checked the student collection (nine classes, 4,860 clips), the evaluation-only sets and the
+data of the eight teachers. The data were built in several steps, each followed by checks, and the header of every
+script gives the inputs, the order of the step and the expected counts. Source paths are written for our folder
+layout (see "Rebuilding the audio" in `data/README.md`); adjust them before running a script. Rebuilt clips are checked against the SHA-256 values in
+`data/provenance_student.csv` (student) and in `data_release_*.json` of the teacher repository (teachers).
 
-# License
-- This project is licensed under the PolyForm Noncommercial License 1.0.0.  
-- Commercial use is not permitted.
-- See the [LICENSE](./LICENSE) file for details.
+The class `speech` appears as `talking` in the scripts and in file names. Code comments are in Korean.
 
+## Student collection and evaluation-only sets
 
+| Script | Purpose |
+|---|---|
+| `mark5_slicer.py` | Cuts 3 s clips of the nine classes from AI Hub 71296, SINS and CHiME-Home |
+| `esc50_slicer.py` | Cuts ESC-50 into 16 kHz mono 3 s clips and assigns the categories to the groups `far_train`, `far_heldout` and `near_analysis` |
+| `rebuild_mark52_data.py` | Rebuilds `talking` (TV and human speech, half each) and `others` (home recordings and outdoor sounds), builds the evaluation-only sets (`data_eval/`) and the `others` clips shared by the eight teachers |
+| `remove_child_speech.py` | Replaces the CHiME-Home child-speech clips of `talking` with adult-speech or TV chunks of the same session, and re-splits the validation and test sets of the `talking` teacher by session |
+| `fix_audio_length.py` | Pads the clips of `data_source_*` to at least 3.0 s and writes the `data_*` folders |
+| `generate_dataset_index_mark5.py` | Writes the student index files (`dataset_*.csv`) |
+| `generate_eval_index.py` | Writes the three index files of the evaluation-only sets (`dataset_eval_*.csv`) |
+
+## Teacher data
+
+| Script | Purpose |
+|---|---|
+| `rebalance_expert_others.py` | Redraws the outdoor half of the shared teacher `others`, preferring AI Hub |
+| `cross_reject_experts.py` | Rebuilds `others` so that each teacher sees the target sounds of the other teachers as `others` |
+| `resplit_teacher_positives.py` | Re-splits the teachers' target clips so that teacher training data and student training data share no recording |
+| `replace_house_background.py` | Replaces the home-recording part of the shared teacher `others` with recordings absent from the student data |
+| `gate_external_candidates.py` | Applies the quality and content gate to external candidate clips for the teacher training sets (`reproducibility/`) |
+| `reallocate_hard_negatives.py` | Gives more of the other-target share of each teacher's `others` to the classes it confuses |
+| `rebuild_talking_m45.py` | Rebuilds the training set of the `talking` teacher from home recordings |
+| `run_augment_all.sh` | Writes the augmented training clips of the eight teachers |
+| `run_expert_index_all.sh` | Writes the index files of the eight teachers |
+| `index_paths_to_drive.py` | Rewrites the path prefix in the teacher index files to the Colab location |
+| `make_data_release.py` | Records the audio hashes of the checked teacher data in `data_release_*.json` |
+
+## Corrections after checks
+
+| Script | Purpose |
+|---|---|
+| `repair_after_audit.py` | Fixes the problems reported by `validate_dataset.py`, `audit_dataset.py` and `silence_audit.py` after a rebuild |
+| `fix_split_symmetry.py` | Removes remaining source asymmetries between validation and test by replacing clips in place |
+| `resplit_chime_others.py` | Moves CHiME-Home household `others` to the training side |
+| `revert_b_test_sessions.py` | Moves CHiME-Home chunks of validation and test sessions back out of the training data |
+
+## Checks
+
+| Script | Purpose |
+|---|---|
+| `validate_dataset.py` | Checks length, RMS, peak, clipping and silence of every clip |
+| `audit_dataset.py` | Checks recording overlap between splits and the source mix |
+| `silence_audit.py` | Finds long silent stretches inside the 3 s clips |
+| `verify_after_rebuild.sh` | Runs the checks after `rebuild_mark52_data.py` |
+| `measure_teacher_confusion.py` | Measures, on teacher validation data, how often each teacher claims the target sound of another teacher (8 × 8) |
+| `compare_expert_runs.py` | Puts the results of two training rounds of the eight teachers side by side |
+| `import_teachers.py` | Copies the 16 segment-teacher checkpoints into `resources/` |
+| `plot_audio.py` | Plots the waveform and mel spectrogram of a clip |

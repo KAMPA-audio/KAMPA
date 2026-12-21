@@ -366,8 +366,8 @@ def evaluate(mark_version: str, split: str = "test", seed_value=None, unlabeled_
     precision, recall, f1, _ = precision_recall_fscore_support(
         all_labels, all_preds, average=None, labels=list(range(len(class_names))), zero_division=0
     )
-    # [신설 2026-08-30 / Mark5_EXP] macro 집계값. 2026-08-24 랩미팅에서 교수님이
-    # "Precision 과 Recall 이 표에서 빠지면 안 된다"고 하셨다.
+    # [신설 2026-08-30 / Mark5_EXP] macro 집계값. 표에는 Precision 과 Recall 을
+    # Accuracy·F1 과 함께 싣는다.
     #
     # 클래스가 9개라 P/R/F1 도 9개씩 나오는데, 논문 표에는 한 칸씩만 들어가므로 합쳐야 한다.
     # macro = 9개를 그냥 평균(모든 클래스를 동등하게 봄). weighted 는 샘플 많은 클래스가

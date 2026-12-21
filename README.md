@@ -12,15 +12,15 @@ Su Jin Ahn, Haeng Woon Kim, Ji Su Park (manuscript in preparation)
    nine-class distribution (`model/make_combiner_labels.py`).
 3. Each selected unlabeled clip receives one pseudo-label or two candidate labels, weighted by confidence.
 4. A single student (EfficientAT mn10 backbone with a linear head) is trained on labeled clips plus these
-   pseudo-labels and is the only model used at inference (`model/train_mark5.py`).
+   pseudo-labels (`model/train_mark5.py`). At inference only the student runs.
 
 Classes: `heavy_impact`, `dragging`, `construction`, `machine_noise`, `speech`, `water_toilet`,
 `water_shower`, `dog_bark`, `others` (see [`data/README.md`](data/README.md)).
 
 ## Results
 
-Test set (430 clips), mean ± standard deviation over seeds 1-5, argmax over the nine class
-probabilities for every model. Comparison models are trained on the labeled clips only.
+Test set (430 clips), mean ± standard deviation over seeds 1-5. Predictions take the argmax of the nine class
+probabilities. The comparison models are trained on the labeled clips only; KAMPA also uses 2,000 unlabeled clips.
 
 | Labeled clips | Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
 |---|---|---|---|---|---|
@@ -34,10 +34,8 @@ probabilities for every model. Comparison models are trained on the labeled clip
 | 2000 | PANNs | 0.9056 ± 0.0194 | 0.9098 ± 0.0174 | 0.9057 ± 0.0194 | 0.9040 ± 0.0222 |
 
 All four result tables (label efficiency at 200/500/1,000/2,000 labels, number of unlabeled clips,
-comparison table, gain of the amalgamation step) are in [`results/`](results/four_results_test.md);
-in those generated files the proposed model appears under its working name `Mark5.3`.
-
-They can be rebuilt from the stored per-run outputs without audio or training:
+comparison table, gain of the amalgamation step) are in [`results/`](results/four_results_test.md).
+`scripts/reproduce_results.sh` rebuilds them from the stored per-run outputs:
 
 ```bash
 bash scripts/reproduce_results.sh    # rebuilds results/four_results_* and checks they are byte-identical
@@ -49,11 +47,11 @@ bash scripts/reproduce_results.sh    # rebuilds results/four_results_* and check
 |---|---|
 | `model/` | Training, evaluation, teacher scoring, meta-classifier, experiment runner, result tables |
 | `vild/`, `shared_vild/`, `utils/` | Model, data parser and configuration code used by `model/` |
-| `teacher_mn10/` | Training code of the binary mn10 teachers |
+| `teacher_mn10/` | Training code of the binary mn10 teachers (their data lists, provenance and stored results are in [KAMPA-binary-teachers](https://github.com/KAMPA-audio/KAMPA-binary-teachers)) |
 | `third_party/efficientat/` | EfficientAT mn10 model code (MIT License, see its LICENSE) |
 | `preprocessing/` | Tools that cut, resample and check the audio clips |
 | `reproducibility/` | Candidate lists, gate reports and download tools for the external teacher data |
-| `dataset_*.csv`, `data/` | Index files read by the code, clip provenance and data access notes |
+| `dataset_*.csv`, `data/` | Index files read by the code, clip provenance (including the full provenance workbook) and data access notes |
 | `resources/` | Teacher manifests (the teacher weights themselves are in the release) |
 | `notebooks/` | Colab notebooks used for the experiments (Korean comments; see "Notebooks" below) |
 | `results/` | The four result tables and figures, plus `results/runs/` with the per-run outputs they are built from |
@@ -88,13 +86,14 @@ weights (`weights/mn10_as_mAP_471.pt`, EfficientAT release v0.0.1) and checks ev
 
 ## Data
 
-The audio is not redistributed. [`data/README.md`](data/README.md) lists the source collections, their
+This repository contains no audio. [`data/README.md`](data/README.md) lists the source collections with their
 licenses, the provenance of every clip and how to rebuild the audio folders.
 
 ## Running the experiments
 
-With the audio rebuilt and the weights downloaded. Outside the Colab layout used for the experiments
-(`/content/drive/MyDrive/NewProject/codes/experiments/KAMPA`), first point the index files at the audio:
+Run the steps below after rebuilding the audio and downloading the weights. Outside the Colab layout used for the
+experiments (`/content/drive/MyDrive/NewProject/codes/experiments/KAMPA`), the first command points the index files
+at the audio:
 
 ```bash
 python scripts/set_data_root.py                                             # audio in <repo>/data_labeled, data_unlabeled, data_val, data_test
@@ -161,7 +160,7 @@ After `scripts/download_weights.sh`, `python model/verify_release.py` (code, ind
 
 The code in this repository is released under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 `third_party/` and `baselines/*/third_party/` keep their own licenses. The audio collections are governed by
-their providers' terms (see `data/README.md`); none of them is relicensed here.
+their providers' terms (see `data/README.md`).
 
 ## Citation
 

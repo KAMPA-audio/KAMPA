@@ -679,8 +679,8 @@ def plot_curve(summary, split, out_png, ceiling=None):
 
     # [2026-09-05] 논문에 그대로 넣을 수 있게 다듬었다.
     #   (1) 지표 4종 — Accuracy·Macro F1 만 그리던 것을 P·R 까지 넓혔다.
-    #       수진님 지시: "Accuracy 와 Macro F1 이 나오는 곳에는 Precision·Recall 도 세트로."
-    #       교수님이 P·R 을 요구하신 이유가 오류 방향(놓침 vs 오탐)이라, 곡선에서도 두 값이
+    #       Accuracy 와 Macro F1 이 나오는 곳에는 Precision·Recall 도 함께 둔다.
+    #       P·R 은 오류 방향(놓침 vs 오탐)을 보여 주므로, 곡선에서도 두 값이
     #       갈리는 구간이 보여야 한다(u0 은 P 0.853 / R 0.728 로 크게 갈린다).
     #   (2) x 오프셋 — 클래스가 균형이면 macro recall 이 accuracy 와 수학적으로 같아져
     #       두 선이 완전히 포개져 하나가 안 보인다. 점을 조금씩 어긋놓아 네 선을 다 보이게 한다.
