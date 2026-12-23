@@ -2,8 +2,8 @@
   "classification_policy": "supervised_argmax_v1",
   "source_hash_mode": "sha256 after CRLF-to-LF normalization",
   "source": {
-    "README.md": "d2347bcd9788b51ae59b6e973e2b971dc7470976b7360be8bf88a0b2a68432ca",
-    "README.ko.md": "12f61e9dcb7df54e7ad845fbbecf2fcca898a3eded68463406d8aca7acee89af",
+    "README.md": "7a65949f5a1fa573f8c9c809c916b2b1daa73b04b73947332a2b15848f5baa63",
+    "README.ko.md": "d3e8fbda3abf7a5abf2bd4bafef6f01a4d0513143bf620b23ec3086b6bba5ce6",
     "model/aggregate_results.py": "750e0a45acd8af386e203a406ac15e4e5c9b808ce1a32e1508fbb4d452a562d4",
     "model/clap_zeroshot.py": "602884c87e914a64c871d867a68740f8b83e3db51fb2dfee286adec4f7ac6fc2",
     "model/class_names.py": "c07c96177425b1d05d0706c7e763c33853db019193cba834757c364b4a1e4281",
