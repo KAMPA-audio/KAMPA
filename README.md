@@ -1,5 +1,7 @@
 # KAMPA: Knowledge Amalgamation with Meta-classifier-guided Pseudo-label Assignment
 
+English | [한국어](README.ko.md)
+
 Code, data lists and released weights for KAMPA, a nine-class classifier for residential and
 environmental sounds that reuses eight fixed binary teachers when only a few new labels are available.
 
@@ -19,8 +21,8 @@ Classes: `heavy_impact`, `dragging`, `construction`, `machine_noise`, `speech`, 
 
 ## Results
 
-Test set (430 clips), mean ± standard deviation over seeds 1-5. Predictions take the argmax of the nine class
-probabilities. The comparison models are trained on the labeled clips only; KAMPA also uses 2,000 unlabeled clips.
+Test set (430 clips), mean ± standard deviation over seeds 1 to 5. Predictions take the argmax of the nine class
+probabilities. The comparison models are trained on the labeled clips. KAMPA also uses 2,000 unlabeled clips.
 
 | Labeled clips | Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
 |---|---|---|---|---|---|
@@ -62,7 +64,7 @@ bash scripts/reproduce_results.sh    # rebuilds results/four_results_* and check
 
 ## Setup
 
-Python 3.8. The pinned versions below were used for local CPU checks; training ran on Google Colab with an
+Python 3.8. The pinned versions below were used for local CPU checks. Training ran on Google Colab with an
 NVIDIA L4 GPU.
 
 ```bash
@@ -74,7 +76,7 @@ python -m venv .venv
 ## Weights
 
 [Release v1.0.0](https://github.com/KAMPA-audio/KAMPA/releases/tag/v1.0.0) contains the 40 student
-checkpoints behind the result tables (8 settings × seeds 1-5), the 8 binary mn10 teachers and the 16 files
+checkpoints behind the result tables (8 settings, seeds 1 to 5), the 8 binary mn10 teachers and the 16 files
 of the segment teachers (B0) that served as the reference in the teacher gate.
 
 ```bash
@@ -97,9 +99,9 @@ at the audio:
 
 ```bash
 python scripts/set_data_root.py                                             # audio in <repo>/data_labeled, data_unlabeled, data_val, data_test
-python model/make_teacher_scores.py --teacher_kind mn10                    # teacher score and feature caches -> plots/
+python model/make_teacher_scores.py --teacher_kind mn10                    # teacher score and feature caches in plots/
 python model/make_combiner_labels.py --scores plots/teacher_scores_mn10.csv # meta-classifier pseudo-labels per label budget and seed
-python model/label_freshness.py                                             # hash chain teacher -> scores -> pseudo-labels
+python model/label_freshness.py                                             # hash chain from teacher to scores to pseudo-labels
 python model/run_experiments.py --mark_version mark5.2 --preset cmb --cmb_paper --seeds 1 2 3 4 5   # 40 student runs
 python model/make_four_results.py --baseline_root baselines                 # the four result tables
 ```
@@ -116,11 +118,11 @@ python model/eval.py --split test --seed 1 --unlabeled_n 2000 --pseudo_source cm
 
 On a CPU this reproduces the stored test predictions of that run for all 430 clips (class probabilities
 differ from the GPU run by less than 0.01). The stored test predictions of the 20 runs with 2,000 unlabeled clips
-(200, 500, 1,000 and 2,000 labels × seeds 1-5) are in `experiments/additional_20261114/statistics/원자료/KAMPA/`;
-they name the class `speech` by its earlier name `talking` (columns `Prob_talking`, label `talking`), while a new
-evaluation writes `speech`. For the other checkpoints, map the parts of the file name to
-flags: `_l200` → `--labeled_n 200` (no `_l` part: all 2,000 labels), `_u500` → `--unlabeled_n 500`,
-`_pscmb` / `_psfix` → `--pseudo_source cmb` / `fix` (no `_ps` part: leave the flag out), `_s3` → `--seed 3`.
+(200, 500, 1,000 and 2,000 labels, seeds 1 to 5) are in `experiments/additional_20261114/statistics/원자료/KAMPA/`.
+They name the class `speech` by its earlier name `talking` (columns `Prob_talking`, label `talking`), while a new
+evaluation writes `speech`. For the other checkpoints, each part of the file name stands for a flag. `_l200` means
+`--labeled_n 200` (without an `_l` part, all 2,000 labels), `_u500` means `--unlabeled_n 500`, `_pscmb` and `_psfix`
+mean `--pseudo_source cmb` and `fix` (without a `_ps` part, the flag is left out), and `_s3` means `--seed 3`.
 
 The comparison models are run from their folders, with the repository root as the audio root:
 
@@ -132,7 +134,7 @@ python run_experiments.py --phase main --conds sup --labeled_ns 0 1000 500 200 -
 ## Notebooks
 
 The notebooks in `notebooks/` are the Colab runbooks of the experiments. They expect the repository at
-`/content/drive/MyDrive/NewProject/codes/experiments/KAMPA` with the teacher repositories `Mark4.1`-`Mark4.8` and the
+`/content/drive/MyDrive/NewProject/codes/experiments/KAMPA` with the teacher repositories `Mark4.1` to `Mark4.8` and the
 `Baseline_*` folders next to it, and they check file hashes before every step. Because the index files were
 rewritten on 2026-11-18 (paths and the class name `speech`), the stored teacher scores, pseudo-labels and run
 outputs no longer match them:
@@ -146,7 +148,7 @@ outputs no longer match them:
 | `5 비교모델 평가만 60회(argmax)` | Stops in cell 4 because the comparison runs would need retraining |
 
 The notebooks in `experiments/additional_20261114/` are the record of the additional experiments as they ran on the
-original Drive layout; they pin the hashes of the index files of that time and stop if run against the current ones.
+original Drive layout. They pin the hashes of the index files of that time and stop if run against the current ones.
 
 ## Tests
 

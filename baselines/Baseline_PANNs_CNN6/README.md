@@ -11,7 +11,7 @@ SpecAugment applies two frequency masks (8/64 of the mel bins) and two time mask
 Predictions take the argmax of the nine class probabilities (`DECISION_POLICY = "argmax_v1"` in
 `common/others_rule.py`).
 
-The model is trained with 200, 500, 1,000 and 2,000 labeled clips and seeds 1-5, 20 runs in total. The subsets of
+The model is trained with 200, 500, 1,000 and 2,000 labeled clips and seeds 1 to 5, 20 runs in total. The subsets of
 labeled clips are drawn by `select_labeled_subset` in `common/data.py`.
 
 ## Pre-trained weights
