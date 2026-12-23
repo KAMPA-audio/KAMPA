@@ -44,6 +44,9 @@ NEW_SOURCE_FILES = [
     "model/make_four_results.py", "notebooks/4 Mark5.3 라벨 없음 0 5회·결과물 4개.ipynb",   # [2026-10-26] 라벨 없음 0 5회·결과물 4개
     "notebooks/5 비교모델 평가만 60회(argmax).ipynb",   # [2026-10-26] 비교모델 평가만 다시(보정 없는 argmax)
     "model/class_names.py",   # [2026-11-18] 클래스 이름 talking → speech, 옛 이름으로 적힌 파일 맞추기
+    "notebooks/1 Teacher scores and adoption gate.ipynb", "notebooks/2 Mark5.3 main experiment 40 runs.ipynb",
+    "notebooks/3 Comparison models 60 runs.ipynb", "notebooks/4 Mark5.3 zero unlabeled 5 runs and four results.ipynb",
+    "notebooks/5 Comparison models evaluation only 60 runs (argmax).ipynb",   # [2026-12-24] 노트북 1부터 5까지의 영문판
 ]
 # 일부러 없앤 파일만 여기 적는다(목록에 없는데 사라진 파일은 그대로 오류). 10-23: 한 조건 노트북 → 위 세 노트북으로 바뀜.
 # 10-25: 본실험 노트북 70회 → 80회(지도만 정답 1,000·500 추가)로 이름이 바뀜.
