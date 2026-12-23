@@ -1,12 +1,12 @@
 # EfficientAT mn10 comparison model
 
-Fine-tunes EfficientAT mn10 on the labeled, validation and test clips used by KAMPA. EfficientAT mn10 (Schmid et al., ICASSP 2023) is a MobileNetV3 (width 1.0, 4.88M parameters) pre-trained on AudioSet. It takes 32 kHz audio with 128 mel bins, and the head is the authors' `get_model(num_classes=9)` MLP head.
+This folder fine-tunes EfficientAT mn10 on the labeled, validation and test clips used by KAMPA. EfficientAT mn10 (Schmid et al., ICASSP 2023) is a MobileNetV3 (width 1.0, 4.88M parameters) pre-trained on AudioSet. It takes 32 kHz audio with 128 mel bins, and the head is the authors' `get_model(num_classes=9)` MLP head.
 
 ## Training setup
 
-Adam (learning rate 1e-4, weight decay 1e-4), batch size 16, cross-entropy on the labels, all layers fine-tuned.
-ReduceLROnPlateau (factor 0.5, patience 3) follows the validation loss, training stops after 10 epochs without a
-lower validation loss (at most 80 epochs), and the checkpoint with the lowest validation loss is evaluated.
+We fine-tune all layers with Adam (learning rate 1e-4, weight decay 1e-4), batch size 16 and cross-entropy on the
+labels. ReduceLROnPlateau (factor 0.5, patience 3) follows the validation loss, training stops after 10 epochs without
+a lower validation loss or after 80 epochs, and the checkpoint with the lowest validation loss is evaluated.
 SpecAugment applies two frequency masks (8/64 of the mel bins) and two time masks (16/101 of the frames).
 Predictions take the argmax of the nine class probabilities (`DECISION_POLICY = "argmax_v1"` in
 `common/others_rule.py`).
@@ -23,7 +23,7 @@ mkdir -p weights
 curl -fL -o weights/mn10_as_mAP_471.pt https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/mn10_as_mAP_471.pt
 ```
 
-`third_party/efficientat/` holds the model and preprocessing files of fschmid56/EfficientAT (MIT License; see its `SOURCE.md`). torchvision is required (`torchvision.ops.misc.ConvNormActivation`).
+`third_party/efficientat/` holds the model and preprocessing files of fschmid56/EfficientAT (MIT License, see its `SOURCE.md`). torchvision is required (`torchvision.ops.misc.ConvNormActivation`).
 
 ## Running
 
@@ -33,7 +33,7 @@ each path as written and otherwise looks for the same trailing path (`data_label
 
 ```bash
 python run_experiments.py --phase main --conds sup --labeled_ns 0 1000 500 200 --seeds 1 2 3 4 5 --data_root ../..   # 0 = all 2,000 labeled clips
-python make_argmax_summary.py                                                  # test metrics per run -> plots/argmax_summary_efficientat_mn10_sup_adam_test.csv
+python make_argmax_summary.py                                                  # writes the test metrics per run to plots/argmax_summary_efficientat_mn10_sup_adam_test.csv
 python train.py --cond sup --seed 1 --max_clips 16 --epochs 1                  # quick check (run name ends in _smoke)
 ```
 
@@ -42,8 +42,8 @@ interrupted session continues with the same command. It stops when an audio file
 
 ## Outputs
 
-Runs are named `efficientat_mn10_sup_adam[_l<labeled clips>]_s<seed>` (no `_l` part for all 2,000 labeled clips; rules in
-`common/naming.py`).
+Runs are named `efficientat_mn10_sup_adam[_l<labeled clips>]_s<seed>` 
+with the naming rules in `common/naming.py`. A name without an `_l` part uses all 2,000 labeled clips.
 
 | File | Content |
 |---|---|
@@ -58,5 +58,5 @@ prediction files of this folder to build the result tables.
 
 ## Folder contents
 
-`common/`, `train.py`, `eval.py` and `run_experiments.py` are shared by the three comparison model folders;
-`model_def.py`, `model_info.py` and `third_party/` hold the model-specific code. Code comments are in Korean.
+The three comparison model folders share `common/`, `train.py`, `eval.py` and `run_experiments.py`, and
+`model_def.py`, `model_info.py` and `third_party/` hold the model-specific code. The code comments are in Korean.

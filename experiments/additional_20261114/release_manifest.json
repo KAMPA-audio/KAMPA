@@ -1,8 +1,10 @@
 {
-  "README.md": "bb480d93543ad34d0136ac83f354e57c87cb5e3c5accfe7920bd1db3f9fc2a4a",
+  "README.md": "7826a8629f04fe2d34de661ed7856ec0dc5a443ad1dc85b18c93f7686446cc25",
   "docs/실행방법.txt": "89b1ee7029c1393223c528ccdd79c8a80bf79c288e4cc8fd79841a596fa17e4f",
-  "notebooks/01_피드백1~3_추가실험.ipynb": "a2643defc4480ec66c07ae53d61589448b33daadebf602b3284369b7012d8049",
-  "notebooks/02_피드백4_출처별_재분할검증.ipynb": "3639ec013db26bc80c2cbeed8177b16317fceb0150987750564651d3c9128062",
+  "notebooks/01_feedback_1_to_3_additional_experiments.ipynb": "c23b61aa95a43602f273e0a0309c21b945ebc0b9eb7d64fced998ed40f2275eb",
+  "notebooks/01_피드백1~3_추가실험.ipynb": "080bafb2eafc23919955b62362301ec59fd61e21d7e7472a48bd35bf9256747e",
+  "notebooks/02_feedback_4_source_group_resplit.ipynb": "8a624e7f0c90ac686ca1669d5dc839f473ef63fee1121a584245a88760b2f74b",
+  "notebooks/02_피드백4_출처별_재분할검증.ipynb": "162546fa501f309ab0c196fae2676581abb4286e596c40b5c309a74aa8a8d062",
   "notebooks/KAMPA_결과집계.py": "6105efac2a7c90bea2d1a6dd54d908b127cb2af0d8123dd98aecdc0ae3824d37",
   "notebooks/KAMPA_추가실험_실행코드.zip": "45342d1b0e8cf9f4f8fa946daa6c4e6ef39b4ffbb9225c6f0602ff4281592bf3",
   "results/1234번_결과검토.txt": "212da588a718edad13f1fe368392f4f8a1cda9f70d38c52f22b68c705cc7765d",

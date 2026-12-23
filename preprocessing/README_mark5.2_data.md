@@ -1,12 +1,13 @@
 # Preprocessing tools
 
-Scripts that built and checked the student collection (nine classes, 4,860 clips), the evaluation-only sets and the
-data of the eight teachers. The data were built in several steps, each followed by checks, and the header of every
-script gives the inputs, the order of the step and the expected counts. Source paths are written for our folder
-layout (see "Rebuilding the audio" in `data/README.md`); adjust them before running a script. Rebuilt clips are checked against the SHA-256 values in
-`data/provenance_student.csv` (student) and in `data_release_*.json` of the teacher repository (teachers).
+These scripts built and checked the student collection (nine classes, 4,860 clips), the evaluation-only sets and the
+data of the eight teachers. The data were built in several steps, each followed by checks, and the header of each
+script gives the inputs, the order of the step and the expected counts. The source paths are written for our folder
+layout (see the section on rebuilding the audio in `data/README.md`), so adjust them before running a script. Rebuilt
+clips are checked against the SHA-256 values in `data/provenance_student.csv` (student) and in `data_release_*.json`
+of the teacher repository (teachers).
 
-The class `speech` appears as `talking` in the scripts and in file names. Code comments are in Korean.
+The class `speech` appears as `talking` in the scripts and in file names. The code comments are in Korean.
 
 ## Student collection and evaluation-only sets
 
@@ -55,5 +56,4 @@ The class `speech` appears as `talking` in the scripts and in file names. Code c
 | `verify_after_rebuild.sh` | Runs the checks after `rebuild_mark52_data.py` |
 | `measure_teacher_confusion.py` | Measures, on teacher validation data, how often each teacher claims the target sound of another teacher (8 × 8) |
 | `compare_expert_runs.py` | Puts the results of two training rounds of the eight teachers side by side |
-| `import_teachers.py` | Copies the 16 segment-teacher checkpoints into `resources/` |
 | `plot_audio.py` | Plots the waveform and mel spectrogram of a clip |

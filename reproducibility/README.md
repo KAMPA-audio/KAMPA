@@ -1,10 +1,10 @@
 # Reproducibility records
 
-External-data lists, selections, gate reports and download tools needed to rebuild the training data of the eight
-teachers and the student with the same clips. The audio is obtained from the original sites of each collection and
-cut with these lists and selections and the scripts in `../preprocessing/`. The source recording and SHA-256 of every
-student clip are in `../data/provenance_student.csv`; the source recording, cut position and SHA-256 of every teacher
-clip are in `B_T_<n>/data/provenance.csv` of [KAMPA-binary-teachers](https://github.com/KAMPA-audio/KAMPA-binary-teachers).
+This folder holds the external-data lists, selections, gate reports and download tools needed to rebuild the
+training data of the eight teachers and the student with the same clips. The audio is obtained from the original sites
+of each collection and cut with these lists and selections and the scripts in `../preprocessing/`. The source
+recording and SHA-256 of each student clip are in `../data/provenance_student.csv`, and the source recording, cut
+position and SHA-256 of each teacher clip are in `B_T_<n>/data/provenance.csv` of [KAMPA-binary-teachers](https://github.com/KAMPA-audio/KAMPA-binary-teachers).
 
 ## Contents
 
