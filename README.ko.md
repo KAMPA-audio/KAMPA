@@ -56,7 +56,7 @@ bash scripts/reproduce_results.sh    # rebuilds results/four_results_* from resu
 | `reproducibility/` | 외부 교사 데이터의 후보 목록, 관문 보고서, 내려받기 도구 |
 | `dataset_*.csv`, `data/` | 코드가 읽는 목록 파일, 전체 출처 엑셀을 포함한 클립 출처, 데이터 이용 안내 |
 | `resources/` | 교사 목록 파일(교사 가중치는 릴리스에 있다) |
-| `notebooks/` | 실험에 쓴 Colab 노트북(한국어 주석, 아래 노트북 절 참고) |
+| `notebooks/` | 실험에 쓴 Colab 노트북의 국문판과 영문판(아래 노트북 절 참고) |
 | `results/` | 결과표 네 가지와 그림, 그리고 표를 만드는 실행별 출력이 든 `results/runs/` |
 | `experiments/additional_20261114/` | 추가 실험인 구성 요소 비교, 전체 분포 증류, 교사 학습 라벨 오라클, 출처 묶음 재분할, 짝지은 신뢰구간 |
 | `baselines/` | 비교모델 EfficientAT mn10, PANNs CNN6, CED-Tiny |
@@ -136,18 +136,18 @@ python run_experiments.py --phase main --conds sup --labeled_ns 0 1000 500 200 -
 `notebooks/`의 노트북은 실험을 돌린 Colab 실행 기록이다. 노트북은 저장소가
 `/content/drive/MyDrive/NewProject/codes/experiments/KAMPA`에 있고 그 옆에 교사 저장소 `Mark4.1`부터 `Mark4.8`까지와
 `Baseline_*` 폴더가 있다고 보고, 단계마다 파일 해시를 확인한다. 목록 파일을 2026-11-18에 다시 썼으므로(경로와 클래스
-이름 `speech`), 저장된 교사 점수, 가짜 정답, 실행 출력은 지금의 목록 파일과 맞지 않는다. 아래 표는 지금 노트북을 실행하면
-일어나는 일이다.
+이름 `speech`), 저장된 교사 점수, 가짜 정답, 실행 출력은 지금의 목록 파일과 맞지 않는다. 노트북마다 영문판이 있으며, 영문판의 코드는
+주석과 출력 문구만 다르다. 아래 표는 지금 노트북을 실행하면 일어나는 일이다.
 
-| 노트북 | 지금 실행하면 일어나는 일 |
+| 노트북(영문판) | 지금 실행하면 일어나는 일 |
 |---|---|
-| `1 교사 점수·채택 관문` | 교사를 가져오고 교사 점수 캐시를 다시 만든다 |
-| `2 Mark5.3 본실험 40회` | 노트북 4가 이 노트북을 대신하므로 설계대로 셀 3에서 멈춘다 |
-| `3 비교모델 60회` | 비교 실행 60개를 모두 다시 학습하며, 실행마다 옛 요약과 예측 파일을 먼저 지운다 |
-| `4 Mark5.3 라벨 없음 0 5회·결과물 4개` | 가짜 정답이 새 교사 점수보다 먼저 만들어졌으므로 학습 전에 셀 5에서 `[STALE]`로 멈춘다 |
-| `5 비교모델 평가만 60회(argmax)` | 비교 실행을 다시 학습해야 하므로 셀 4에서 멈춘다 |
+| `1 교사 점수·채택 관문`(`1 Teacher scores and adoption gate`) | 교사를 가져오고 교사 점수 캐시를 다시 만든다 |
+| `2 Mark5.3 본실험 40회`(`2 Mark5.3 main experiment 40 runs`) | 노트북 4가 이 노트북을 대신하므로 설계대로 셀 3에서 멈춘다 |
+| `3 비교모델 60회`(`3 Comparison models 60 runs`) | 비교 실행 60개를 모두 다시 학습하며, 실행마다 옛 요약과 예측 파일을 먼저 지운다 |
+| `4 Mark5.3 라벨 없음 0 5회·결과물 4개`(`4 Mark5.3 zero unlabeled 5 runs and four results`) | 가짜 정답이 새 교사 점수보다 먼저 만들어졌으므로 학습 전에 셀 5에서 `[STALE]`로 멈춘다 |
+| `5 비교모델 평가만 60회(argmax)`(`5 Comparison models evaluation only 60 runs (argmax)`) | 비교 실행을 다시 학습해야 하므로 셀 4에서 멈춘다 |
 
-`experiments/additional_20261114/`의 노트북은 원래 드라이브 구성에서 돌린 추가 실험의 기록이다. 그때의 목록 파일 해시를
+`experiments/additional_20261114/`의 노트북은 원래 드라이브 구성에서 돌린 추가 실험의 기록이며, 이 노트북들에도 영문판이 있다. 그때의 목록 파일 해시를
 고정해 두었으므로 지금의 목록 파일로 실행하면 멈춘다.
 
 ## 검사

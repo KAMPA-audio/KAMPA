@@ -57,7 +57,7 @@ bash scripts/reproduce_results.sh    # rebuilds results/four_results_* from resu
 | `reproducibility/` | Candidate lists, gate reports and download tools for the external teacher data |
 | `dataset_*.csv`, `data/` | Index files read by the code, clip provenance including the full provenance workbook, and data access notes |
 | `resources/` | Teacher manifests (the teacher weights are in the release) |
-| `notebooks/` | Colab notebooks of the experiments, with Korean comments (see Notebooks below) |
+| `notebooks/` | Colab notebooks of the experiments in Korean and English (see Notebooks below) |
 | `results/` | The four result tables and figures, and `results/runs/` with the per-run outputs they are built from |
 | `experiments/additional_20261114/` | Additional experiments: component comparisons, full-distribution distillation, teacher-label oracle, source-group re-splits, paired confidence intervals |
 | `baselines/` | Comparison models EfficientAT mn10, PANNs CNN6 and CED-Tiny |
@@ -139,18 +139,19 @@ The notebooks in `notebooks/` are the Colab runbooks of the experiments. They ex
 `/content/drive/MyDrive/NewProject/codes/experiments/KAMPA`, with the teacher repositories `Mark4.1` to `Mark4.8` and
 the `Baseline_*` folders next to it, and they check file hashes before every step. The index files were rewritten on
 2026-11-18 (paths and the class name `speech`), so the stored teacher scores, pseudo-labels and run outputs no
-longer match them. The table shows what each notebook does when it is run now.
+longer match them. Each notebook has an English version whose code differs only in comments and messages. The table
+shows what each notebook does when it is run now.
 
-| Notebook | What happens when it is run now |
+| Notebook (English version) | What happens when it is run now |
 |---|---|
-| `1 교사 점수·채택 관문` | Imports the teachers and rebuilds the teacher score cache |
-| `2 Mark5.3 본실험 40회` | Stops in cell 3 by design, because notebook 4 replaces it |
-| `3 비교모델 60회` | Retrains all 60 comparison runs, and each run first deletes its old summary and prediction files |
-| `4 Mark5.3 라벨 없음 0 5회·결과물 4개` | Stops in cell 5 with `[STALE]` before any training, because its pseudo-labels predate the new teacher scores |
-| `5 비교모델 평가만 60회(argmax)` | Stops in cell 4, because the comparison runs would need retraining |
+| `1 교사 점수·채택 관문` (`1 Teacher scores and adoption gate`) | Imports the teachers and rebuilds the teacher score cache |
+| `2 Mark5.3 본실험 40회` (`2 Mark5.3 main experiment 40 runs`) | Stops in cell 3 by design, because notebook 4 replaces it |
+| `3 비교모델 60회` (`3 Comparison models 60 runs`) | Retrains all 60 comparison runs, and each run first deletes its old summary and prediction files |
+| `4 Mark5.3 라벨 없음 0 5회·결과물 4개` (`4 Mark5.3 zero unlabeled 5 runs and four results`) | Stops in cell 5 with `[STALE]` before any training, because its pseudo-labels predate the new teacher scores |
+| `5 비교모델 평가만 60회(argmax)` (`5 Comparison models evaluation only 60 runs (argmax)`) | Stops in cell 4, because the comparison runs would need retraining |
 
 The notebooks in `experiments/additional_20261114/` record the additional experiments as they ran on the original
-Drive layout. They pin the hashes of the index files of that time and stop when run against the current ones.
+Drive layout, and each of them also has an English version. They pin the hashes of the index files of that time and stop when run against the current ones.
 
 ## Tests
 
