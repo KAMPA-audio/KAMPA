@@ -1,5 +1,7 @@
 # Reproducibility records
 
+English | [한국어](README.ko.md)
+
 This folder holds the external-data lists, selections, gate reports and download tools needed to rebuild the
 training data of the eight teachers and the student with the same clips. The audio is obtained from the original sites
 of each collection and cut with these lists and selections and the scripts in `../preprocessing/`. The source

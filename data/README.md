@@ -1,5 +1,7 @@
 # Data
 
+English | [한국어](README.ko.md)
+
 The repository contains no audio. The recordings come from the third-party collections below, which have to be
 obtained from the original providers, and the tools listed at the end of this page rebuild the clips.
 

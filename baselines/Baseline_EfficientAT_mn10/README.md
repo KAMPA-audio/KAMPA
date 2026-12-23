@@ -1,5 +1,7 @@
 # EfficientAT mn10 comparison model
 
+English | [한국어](README.ko.md)
+
 This folder fine-tunes EfficientAT mn10 on the labeled, validation and test clips used by KAMPA. EfficientAT mn10 (Schmid et al., ICASSP 2023) is a MobileNetV3 (width 1.0, 4.88M parameters) pre-trained on AudioSet. It takes 32 kHz audio with 128 mel bins, and the head is the authors' `get_model(num_classes=9)` MLP head.
 
 ## Training setup

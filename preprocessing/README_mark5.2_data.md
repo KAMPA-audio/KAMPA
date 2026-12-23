@@ -1,5 +1,7 @@
 # Preprocessing tools
 
+English | [한국어](README_mark5.2_data.ko.md)
+
 These scripts built and checked the student collection (nine classes, 4,860 clips), the evaluation-only sets and the
 data of the eight teachers. The data were built in several steps, each followed by checks, and the header of each
 script gives the inputs, the order of the step and the expected counts. The source paths are written for our folder

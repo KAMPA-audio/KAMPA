@@ -1,5 +1,7 @@
 # CED-Tiny comparison model
 
+English | [한국어](README.ko.md)
+
 This folder fine-tunes CED-Tiny on the labeled, validation and test clips used by KAMPA. CED-Tiny (Dinkel et al., ICASSP 2024) is an audio transformer (5.5M parameters) pre-trained on AudioSet by ensemble distillation. It takes 16 kHz audio with 64 mel bins, and the code loads `mispeech/ced-tiny` through transformers with nine outputs and logit pooling.
 
 ## Training setup

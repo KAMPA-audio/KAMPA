@@ -1,5 +1,7 @@
 # PANNs CNN6 comparison model
 
+English | [한국어](README.ko.md)
+
 This folder fine-tunes PANNs CNN6 on the labeled, validation and test clips used by KAMPA. PANNs CNN6 (Kong et al., IEEE/ACM TASLP 2020) is a CNN (4.8M parameters) pre-trained on AudioSet. It takes 32 kHz audio with 64 mel bins, and, as in the original fine-tuning template, a new linear layer follows the 512-dimensional embedding.
 
 ## Training setup

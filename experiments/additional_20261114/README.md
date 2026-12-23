@@ -1,5 +1,7 @@
 # Additional experiments (2026-11-14)
 
+English | [한국어](README.ko.md)
+
 This folder holds the code, notebooks and results of five additional experiments on the components and the
 evaluation of KAMPA. Experiments 1 to 4 are 150 training runs on Google Colab (NVIDIA L4), which finished on
 2026-11-16. Experiment 5 computes 95% confidence intervals from the test predictions of the main experiments.

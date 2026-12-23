@@ -1,5 +1,6 @@
 {
-  "README.md": "7826a8629f04fe2d34de661ed7856ec0dc5a443ad1dc85b18c93f7686446cc25",
+  "README.ko.md": "7f932fee42ee652fe75b32b7c35738733ac9efead5bbcac8da66767cfad12b13",
+  "README.md": "b77a0b04beb2a987005f7684cd048247a2c69c1065ae98e4a52094952eb51c2a",
   "docs/실행방법.txt": "89b1ee7029c1393223c528ccdd79c8a80bf79c288e4cc8fd79841a596fa17e4f",
   "notebooks/01_feedback_1_to_3_additional_experiments.ipynb": "c23b61aa95a43602f273e0a0309c21b945ebc0b9eb7d64fced998ed40f2275eb",
   "notebooks/01_피드백1~3_추가실험.ipynb": "080bafb2eafc23919955b62362301ec59fd61e21d7e7472a48bd35bf9256747e",
