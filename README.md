@@ -76,8 +76,7 @@ python -m venv .venv
 ## Weights
 
 [Release v1.0.0](https://github.com/KAMPA-audio/KAMPA/releases/tag/v1.0.0) contains the 40 student
-checkpoints behind the result tables (8 settings, seeds 1 to 5), the 8 binary mn10 teachers and the 16 files
-of the segment teachers (B0) that served as the reference in the teacher gate.
+checkpoints behind the result tables (8 settings, seeds 1 to 5) and the 8 binary mn10 teachers.
 
 ```bash
 bash scripts/download_weights.sh
@@ -141,7 +140,7 @@ outputs no longer match them:
 
 | Notebook | What happens when it is run now |
 |---|---|
-| `1 교사 점수·채택 관문` | Imports the teachers, rebuilds both teacher score caches and the teacher gate |
+| `1 교사 점수·채택 관문` | Imports the teachers and rebuilds the teacher score cache |
 | `2 Mark5.3 본실험 40회` | Stops in cell 3 by design (superseded by notebook 4) |
 | `3 비교모델 60회` | Retrains all 60 comparison runs; each run first deletes its old summary and prediction files |
 | `4 Mark5.3 라벨 없음 0 5회·결과물 4개` | Stops in cell 5 with `[STALE]` before any training (its pseudo-labels predate the new teacher scores) |
